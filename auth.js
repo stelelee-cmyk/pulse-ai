@@ -50,6 +50,8 @@ const SUPABASE_KEY = '';
       note.hidden = false;
       door.querySelectorAll('input, button').forEach(el => { el.disabled = true; });
     } else {
+      // login.html keeps this locked: a submit before this script runs would put the password in the address bar
+      go.disabled = false;
       if (picked && picked !== 'free') {
         note.textContent = `You picked ${NAMES[picked]}. Once you’re in, it’s noted on your account. Nothing is charged.`;
         note.hidden = false;
