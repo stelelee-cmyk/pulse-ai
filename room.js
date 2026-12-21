@@ -83,7 +83,7 @@ let gap = 0;                                // hidden on each side until the pic
 function drawScene() {
   const slot = room.dataset.slot, c = ROOM[slot], W = cv.width, H = cv.height;
   // on a wide screen the furniture stays together in the middle
-  const left = Math.max(gap, (W >> 1) - 141), right = Math.min(W - gap, (W >> 1) + 141), roomy = right - left > 200;
+  const left = Math.max(gap, (W >> 1) - 141), right = Math.min(W - gap, (W >> 1) + 141), roomy = right - left > 220;
   const r = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
   const disc = (x, y, rad, col) => { for (let j = -rad; j <= rad; j++) { const w = Math.round(Math.sqrt(rad * rad + rad - j * j)); r(x - w, y + j, w * 2, 1, col); } };
   ctx.clearRect(0, 0, W, H);
@@ -180,9 +180,8 @@ function drawScene() {
   r(gx + 2, gy + 3, 2, 2, '#ff6a1f'); r(gx + 5, gy + 3, 2, 2, '#ff6a1f'); r(gx + 2, gy + 4, 5, 2, '#ff6a1f'); r(gx + 3, gy + 6, 3, 1, '#ff6a1f'); r(gx + 4, gy + 7, 1, 1, '#ff6a1f');
   [0, 1, 2, 3].forEach(i => r(gx + 3 + ((i + Math.floor(t / 2)) % 2) + (i > 1 ? 1 : 0), gy - 3 - i * 3, 1, 2, i > 2 ? 'rgba(255,255,255,.4)' : 'rgba(255,255,255,.75)'));
   } else {
-    const ex = mx - 31;
+    const ox = Math.max(left + 1, mx - 62), ex = ox + 31;
     r(ex, top + 1, 9, 5, '#fff8ec'); r(ex - 2, top + 2, 2, 3, '#f3dcb5'); r(ex + 9, top + 1, 7, 5, '#bfe08a'); r(ex + 16, top, 6, 4, '#5da44f'); r(ex + 16, top + 4, 8, 2, '#3b7d3f'); r(ex + 21, top - 2, 4, 3, '#5da44f');
-    const ox = ex - 31;
     [2, 10, 17].forEach(x => paint( EGG, ox + x, top - 4, { w: '#fff1df', e: '#eebf9b' }));
     r(ox, top, 24, 6, '#b98a62'); r(ox, top, 24, 1, '#d9ad82'); [0, 8, 15, 23].forEach(x => r(ox + x, top - 1, 1, 2, '#d9ad82')); r(ox + 1, top + 6, 22, 1, c.front);
   }

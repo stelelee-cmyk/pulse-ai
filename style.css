@@ -218,7 +218,6 @@ label input:focus-visible { outline-offset: 0; }
 @media (max-width: 760px) {
   .top { grid-template-columns: auto 1fr; }
   .top nav { display: none; }
-  .what { min-height: 2lh; }
   .slots { left: calc(var(--gut) + 10px); right: calc(var(--gut) + 10px); bottom: 10px; }
   .slots > div { flex: 1; }
   .slots [value] { flex: 1 0 auto; padding-inline: 4px; }
@@ -231,6 +230,7 @@ label input:focus-visible { outline-offset: 0; }
 @media (max-width: 600px) {
   .tell h2 { font-size: clamp(28px, 10.2vw - 4px, 57px); }
   .tell .line { min-height: 2lh; margin-left: .6em; }
+  .what { min-height: 2lh; }
 }
 
 @media (max-width: 380px) {
