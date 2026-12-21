@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulse AI, a chat assistant for Windows</title>
+<meta name="description" content="Pulse AI is a chat assistant for your Windows PC. Give it a half-finished thought and get back something you can use.">
+<meta name="theme-color" content="#ff7a2b">
+<link rel="canonical" href="https://stelelee-cmyk.github.io/pulse-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stelelee-cmyk.github.io/pulse-ai/">
+<meta property="og:title" content="Pulse AI">
+<meta property="og:description" content="A chat assistant for your Windows PC. Give it a half-finished thought and get back something you can use.">
+<meta property="og:image" content="https://stelelee-cmyk.github.io/pulse-ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="It’s got a pulse, in big square letters. The word pulse is built out of white hearts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="heart.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/handjet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<nav class="bar" aria-label="Main">
+  <a class="home" href="#top" aria-label="Pulse AI, back to top"><img src="heart.svg" alt=""><b>Pulse AI</b></a>
+  <a href="#try">Try it</a>
+  <a href="#now">Uses</a>
+  <a href="#answers">Questions</a>
+  <span id="clock"></span>
+</nav>
+<div id="pet" aria-hidden="true"><p hidden></p><canvas width="19" height="17"></canvas></div>
+
+<main>
+
+<section class="hero" id="top">
+  <h1><span class="line">It’s</span> <span class="line">got a</span> <span class="line">pulse.</span></h1>
+  <div class="lead">
+    <p>Pulse AI is a chat assistant for your Windows PC. Give it a half-finished thought and get back something you can use.</p>
+    <a class="btn" href="#try">Try it</a>
+    <small>Windows app coming soon</small>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="head">
+    <h2>Say it <span>badly.</span></h2>
+    <p>Typos, half a sentence, no please or thank you. Pulse works out what you meant. Pick a note.</p>
+  </div>
+  <div class="demo">
+    <div class="notes">
+      <button type="button" aria-pressed="true">landlord. rent late 3 days. polite not grovelly</button>
+      <button type="button" aria-pressed="false">why does my bread go flat??</button>
+      <button type="button" aria-pressed="false">excel sum B but only if A says paid</button>
+      <button type="button" aria-pressed="false">is “per my last email” rude</button>
+      <button type="button" aria-pressed="false">python list no duplicates SAME ORDER</button>
+    </div>
+    <div class="win">
+      <div class="win-top"><img src="heart.svg" alt="">Pulse AI
+        <svg viewBox="0 0 36 6" fill="none" stroke="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3.5h6M15.5.5h5v5h-5zM30 .5h1v1h1v1h2v-1h1v-1M30 5.5h1v-1h1v-1h2v1h1v1"/></svg>
+      </div>
+      <div class="log" role="log" tabindex="0" aria-label="Sample conversation">
+        <div class="you">landlord. rent late 3 days. polite not grovelly</div>
+        <div class="pulse"><img src="heart.svg" alt="Pulse"><div>
+          <p>Hi, just to let you know this month’s rent will be three days late. You’ll have the full amount by then.</p>
+          <p>Sorry for the wait, and thanks for bearing with me.</p>
+        </div></div>
+      </div>
+      <form class="say">
+        <label class="vh" for="msg">Message Pulse</label>
+        <input id="msg" autocomplete="off" maxlength="200" placeholder="Or type your own">
+        <button aria-label="Send"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h1v1h1v1h1v1h1v1h1v1H6V4H5.5v5h-2V4H3v1H0V4h1V3h1V2h1V1h1z"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="now" id="now" data-slot="morning">
+  <div class="now-text">
+    <h2>It’s <span>8:14</span></h2>
+    <p class="line">The inbox got there first.</p>
+    <p class="what">Paste the long email and ask what they actually want from you.</p>
+    <div class="slots" role="group" aria-label="Time of day">
+      <button type="button" value="morning" aria-pressed="true">Morning</button>
+      <button type="button" value="afternoon" aria-pressed="false">Afternoon</button>
+      <button type="button" value="evening" aria-pressed="false">Evening</button>
+      <button type="button" value="night" aria-pressed="false">Night</button>
+    </div>
+  </div>
+  <canvas id="scene" role="img" aria-label="A desk by a window. A cat sits on the sill looking out at the city, and Pulse is open on the monitor."></canvas>
+</section>
+
+<section class="answers" id="answers">
+  <h2>Straight answers</h2>
+  <dl>
+    <div><dt>Is it ever wrong?</dt><dd>Sometimes, and it sounds just as sure when it is. Check anything to do with your health, your money or the law before you act on it.</dd></div>
+    <div><dt>What should I keep to myself?</dt><dd>Passwords, card numbers and other people’s secrets. Pulse doesn’t need them to help you.</dd></div>
+    <div><dt>Does it work offline?</dt><dd>No. The thinking happens on a server, so it needs an internet connection.</dd></div>
+  </dl>
+</section>
+
+<section class="end" id="end">
+  <div>
+    <h2>Coming soon to a desktop near you</h2>
+    <p>The Windows app is still being built. When it’s ready, the download will be right here.</p>
+  </div>
+  <small>© 2026 Pulse AI</small>
+  <canvas id="big" width="19" height="13" aria-hidden="true"></canvas>
+</section>
+
+</main>
+
+</body>
+</html>
