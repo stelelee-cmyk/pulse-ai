@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pulse AI, a chat assistant for Windows</title>
 <meta name="description" content="Pulse AI is a chat assistant for your Windows PC. Give it a half-finished thought and get back something you can use.">
-<meta name="theme-color" content="#ff7a2b">
+<meta name="theme-color" content="#faf8f4">
 <link rel="canonical" href="https://stelelee-cmyk.github.io/pulse-ai/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stelelee-cmyk.github.io/pulse-ai/">
@@ -14,103 +14,142 @@
 <meta property="og:image" content="https://stelelee-cmyk.github.io/pulse-ai/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="It’s got a pulse, in big square letters. The word pulse is built out of white hearts.">
+<meta property="og:image:alt" content="A pixel art desk by a window at night. The headline says: It’s 11:40. Everyone you’d ask is asleep.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="heart.svg">
+<link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" href="fonts/handjet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="main.js" defer></script>
+<script src="auth.js" defer></script>
+<script src="room.js" defer></script>
+<script src="demo.js" defer></script>
 </head>
 <body>
 
-<nav class="bar" aria-label="Main">
-  <a class="home" href="#top" aria-label="Pulse AI, back to top"><img src="heart.svg" alt=""><b>Pulse AI</b></a>
-  <a href="#try">Try it</a>
-  <a href="#now">Uses</a>
-  <a href="#answers">Questions</a>
-  <span id="clock"></span>
-</nav>
-<div id="pet" aria-hidden="true"><p hidden></p><canvas width="19" height="17"></canvas></div>
+<header class="top">
+  <nav aria-label="Main">
+    <a class="pill" href="#try">Try it</a>
+    <a class="pill" href="#plans">Plans</a>
+    <a class="pill" href="#questions">Questions</a>
+  </nav>
+  <a class="logo" href="./" aria-label="Pulse AI, home"><img src="icon.svg" alt=""><b>Pulse AI</b></a>
+  <div class="me">
+    <a class="pill" href="login.html">Log in</a>
+    <a class="pill on" href="login.html#new">Start free</a>
+  </div>
+</header>
 
 <main>
 
-<section class="hero" id="top">
-  <h1><span class="line">It’s</span> <span class="line">got a</span> <span class="line">pulse.</span></h1>
-  <div class="lead">
-    <p>Pulse AI is a chat assistant for your Windows PC. Give it a half-finished thought and get back something you can use.</p>
-    <a class="btn" href="#try">Try it</a>
-    <small>Windows app coming soon</small>
-  </div>
-</section>
+<h1 class="open"><b>Pulse AI is a chat assistant for your Windows PC.</b> Give it a half-finished thought, typos and all, and get back a letter, a formula or a plan for dinner.</h1>
 
-<section class="try" id="try">
-  <div class="head">
-    <h2>Say it <span>badly.</span></h2>
-    <p>Typos, half a sentence, no please or thank you. Pulse works out what you meant. Pick a note.</p>
-  </div>
-  <div class="demo">
-    <div class="notes">
-      <button type="button" aria-pressed="true">landlord. rent late 3 days. polite not grovelly</button>
-      <button type="button" aria-pressed="false">why does my bread go flat??</button>
-      <button type="button" aria-pressed="false">excel sum B but only if A says paid</button>
-      <button type="button" aria-pressed="false">is “per my last email” rude</button>
-      <button type="button" aria-pressed="false">python list no duplicates SAME ORDER</button>
-    </div>
-    <div class="win">
-      <div class="win-top"><img src="heart.svg" alt="">Pulse AI
-        <svg viewBox="0 0 36 6" fill="none" stroke="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3.5h6M15.5.5h5v5h-5zM30 .5h1v1h1v1h2v-1h1v-1M30 5.5h1v-1h1v-1h2v1h1v1"/></svg>
-      </div>
-      <div class="log" role="log" tabindex="0" aria-label="Sample conversation">
-        <div class="you">landlord. rent late 3 days. polite not grovelly</div>
-        <div class="pulse"><img src="heart.svg" alt="Pulse"><div>
-          <p>Hi, just to let you know this month’s rent will be three days late. You’ll have the full amount by then.</p>
-          <p>Sorry for the wait, and thanks for bearing with me.</p>
-        </div></div>
-      </div>
-      <form class="say">
-        <label class="vh" for="msg">Message Pulse</label>
-        <input id="msg" autocomplete="off" maxlength="200" placeholder="Or type your own">
-        <button aria-label="Send"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h1v1h1v1h1v1h1v1h1v1H6V4H5.5v5h-2V4H3v1H0V4h1V3h1V2h1V1h1z"/></svg></button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section class="now" id="now" data-slot="morning">
-  <div class="now-text">
-    <h2>It’s <span>8:14</span></h2>
-    <p class="line">The inbox got there first.</p>
+<section class="room" data-slot="morning">
+  <canvas role="img" aria-label="A desk by a window. A cat sits on the sill looking out at the city, a small orange heart walks along the desk, and Pulse is open on the monitor."></canvas>
+  <div class="tell">
+    <h2><span class="clock">It’s 8:14.</span> <span class="line">The inbox got there first.</span></h2>
     <p class="what">Paste the long email and ask what they actually want from you.</p>
-    <div class="slots" role="group" aria-label="Time of day">
-      <button type="button" value="morning" aria-pressed="true">Morning</button>
-      <button type="button" value="afternoon" aria-pressed="false">Afternoon</button>
-      <button type="button" value="evening" aria-pressed="false">Evening</button>
-      <button type="button" value="night" aria-pressed="false">Night</button>
+    <a class="btn start" href="login.html#new">Start free</a>
+    <a class="btn quiet" href="#try">Try it here</a>
+  </div>
+  <div class="slots" role="group" aria-label="Time of day">
+    <button type="button" value="morning" aria-pressed="true">Morning</button>
+    <button type="button" value="afternoon" aria-pressed="false">Afternoon</button>
+    <button type="button" value="evening" aria-pressed="false">Evening</button>
+    <button type="button" value="night" aria-pressed="false">Night</button>
+  </div>
+</section>
+
+<section id="try">
+  <div class="head">
+    <h2>Say it badly</h2>
+    <p>Typos, half a sentence, no please or thank you. Pick one, or type your own.</p>
+  </div>
+  <div class="win">
+    <div class="win-top"><img src="icon.svg" alt="">Pulse AI
+      <svg viewBox="0 0 36 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 3.5h6M15.5.5h5v5h-5zM30 .5l5 5M35 .5l-5 5"/></svg>
     </div>
+    <div class="log" role="log" tabindex="0" aria-label="Sample conversation">
+      <div class="you">landlord. rent late 3 days. polite not grovelly</div>
+      <div class="pulse"><img src="icon.svg" alt="Pulse"><div>
+        <p>Hi, just to let you know this month’s rent will be three days late. You’ll have the full amount by then.</p>
+        <p>Sorry for the wait, and thanks for bearing with me.</p>
+      </div></div>
+    </div>
+    <form class="ask">
+      <label class="vh" for="msg">Message Pulse</label>
+      <input id="msg" autocomplete="off" maxlength="200" placeholder="Type your own">
+      <button aria-label="Send"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"/></svg></button>
+    </form>
   </div>
-  <canvas id="scene" role="img" aria-label="A desk by a window. A cat sits on the sill looking out at the city, and Pulse is open on the monitor."></canvas>
+  <div class="asks">
+    <button type="button"><img src="art/letter.png" alt="" width="640" height="480"><b>landlord. rent late 3 days. polite not grovelly</b></button>
+    <button type="button"><img src="art/bread.png" alt="" width="640" height="480"><b>why does my bread go flat??</b></button>
+    <button type="button"><img src="art/sheet.png" alt="" width="640" height="480"><b>excel sum B but only if A says paid</b></button>
+    <button type="button"><img src="art/teeth.png" alt="" width="640" height="480"><b>is “per my last email” rude</b></button>
+  </div>
 </section>
 
-<section class="answers" id="answers">
-  <h2>Straight answers</h2>
-  <dl>
-    <div><dt>Is it ever wrong?</dt><dd>Sometimes, and it sounds just as sure when it is. Check anything to do with your health, your money or the law before you act on it.</dd></div>
-    <div><dt>What should I keep to myself?</dt><dd>Passwords, card numbers and other people’s secrets. Pulse doesn’t need them to help you.</dd></div>
-    <div><dt>Does it work offline?</dt><dd>No. The thinking happens on a server, so it needs an internet connection.</dd></div>
-  </dl>
-</section>
-
-<section class="end" id="end">
-  <div>
-    <h2>Coming soon to a desktop near you</h2>
-    <p>The Windows app is still being built. When it’s ready, the download will be right here.</p>
+<section id="plans">
+  <div class="head">
+    <h2>Free, Pro or Max</h2>
+    <p>Start on Free. Move up if you keep running out.</p>
   </div>
-  <small>© 2026 Pulse AI</small>
-  <canvas id="big" width="19" height="13" aria-hidden="true"></canvas>
+  <div class="plans">
+    <article>
+      <svg class="lives" data-n="1" viewBox="0 0 25 6" aria-hidden="true"><defs><path id="h" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></defs><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
+      <h3>Free</h3>
+      <p class="price"><b>$0</b></p>
+      <p>For the odd question.</p>
+      <dl>
+        <div><dt>Messages</dt><dd>A few a day</dd></div>
+        <div><dt>Card</dt><dd>Not needed</dd></div>
+      </dl>
+      <a class="btn quiet" data-plan="free" href="login.html#new">Start free</a>
+    </article>
+    <article>
+      <svg class="lives" data-n="2" viewBox="0 0 25 6" aria-hidden="true"><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
+      <h3>Pro</h3>
+      <p class="price"><b>$20</b> a month</p>
+      <p>For asking all day at work.</p>
+      <dl>
+        <div><dt>Messages</dt><dd>A full working day</dd></div>
+        <div><dt>Paid</dt><dd>Monthly</dd></div>
+      </dl>
+      <a class="btn quiet" data-plan="pro" href="login.html?plan=pro#new">Choose Pro</a>
+    </article>
+    <article>
+      <svg class="lives" data-n="3" viewBox="0 0 25 6" aria-hidden="true"><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
+      <h3>Max</h3>
+      <p class="price"><b>$100</b> a month</p>
+      <p>For when Pro runs out by lunch.</p>
+      <dl>
+        <div><dt>Messages</dt><dd>The most we offer</dd></div>
+        <div><dt>Paid</dt><dd>Monthly</dd></div>
+      </dl>
+      <a class="btn quiet" data-plan="max" href="login.html?plan=max#new">Choose Max</a>
+    </article>
+  </div>
+  <p class="fine">Paying opens together with the Windows app. Pick Pro or Max now and it’s noted on your account. Nothing is charged.</p>
 </section>
 
 </main>
+
+<footer id="questions">
+  <a class="logo" href="./" aria-label="Pulse AI, home"><img src="icon.svg" alt=""><b>Pulse AI</b></a>
+  <section aria-labelledby="qh">
+    <h2 id="qh">Straight answers</h2>
+    <details><summary>Is it ever wrong?</summary><p>Sometimes, and it sounds just as sure when it is. Check anything to do with your health, your money or the law before you act on it.</p></details>
+    <details><summary>What should I keep to myself?</summary><p>Passwords, card numbers and other people’s secrets. Pulse doesn’t need them to help you.</p></details>
+    <details><summary>Does it work offline?</summary><p>No. The thinking happens on a server, so it needs an internet connection.</p></details>
+    <details><summary>What happens if I pick Pro or Max today?</summary><p>You get a Free account with your choice noted on it. When paying opens, you decide then whether you still want it.</p></details>
+  </section>
+  <small>© 2026 Pulse AI</small>
+  <div class="foot">
+    <p>The Windows app is still being built. When it’s ready, the download will be right here.</p>
+    <p class="me"><a href="login.html">Log in</a><a href="login.html#new">Create an account</a></p>
+  </div>
+</footer>
 
 </body>
 </html>

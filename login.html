@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in to Pulse AI</title>
+<meta name="description" content="Log in to Pulse AI or create a free account.">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/supabase-2.120.0.js" defer></script>
+<script src="auth.js" defer></script>
+<script src="room.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <nav aria-label="Main"><a class="pill" href="./">Home</a><a class="pill" href="./#plans">Plans</a></nav>
+  <a class="logo" href="./" aria-label="Pulse AI, home"><img src="icon.svg" alt=""><b>Pulse AI</b></a>
+</header>
+
+<main class="door">
+  <form id="door">
+    <h1>Log in</h1>
+    <p class="note" hidden></p>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" minlength="8" required><small class="hint" hidden>At least 8 characters.</small></label>
+    <button class="btn">Log in</button>
+    <p class="bad" role="alert"></p>
+    <p class="swap"><span>New here?</span> <a href="#new">Create an account</a></p>
+  </form>
+  <div class="room" data-slot="morning" aria-hidden="true"><canvas></canvas></div>
+</main>
+
+</body>
+</html>

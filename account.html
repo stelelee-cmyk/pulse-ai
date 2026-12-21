@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Pulse AI account</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/supabase-2.120.0.js" defer></script>
+<script src="auth.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <nav aria-label="Main"><a class="pill" href="./">Home</a><a class="pill" href="./#plans">Plans</a></nav>
+  <a class="logo" href="./" aria-label="Pulse AI, home"><img src="icon.svg" alt=""><b>Pulse AI</b></a>
+</header>
+
+<main class="account" id="account">
+  <h1>Your account</h1>
+  <p class="bad" role="alert"></p>
+  <dl hidden>
+    <div><dt>Email</dt><dd class="email"></dd></div>
+    <div><dt>Plan</dt><dd><b class="plan"></b> <a href="./#plans">Change plan</a></dd></div>
+    <div class="wanted" hidden><dt>You asked for</dt><dd><b></b> <button type="button" class="link">Never mind</button><small>Paying isn’t open yet, so nothing is charged and your plan stays the same for now.</small></dd></div>
+    <div><dt>Windows app</dt><dd>Still being built. You’ll log in to it with this account.</dd></div>
+  </dl>
+  <button type="button" class="btn quiet" id="out" hidden>Log out</button>
+</main>
+
+</body>
+</html>
