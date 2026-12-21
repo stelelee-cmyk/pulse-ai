@@ -67,28 +67,31 @@ gggggggghgggh
 const EGG = ['.www.', 'wwwww', 'wwwwe', 'wwwwe', 'wwwee'];
 
 const SLOTS = {
-  morning: { at: [8, 14], line: 'The inbox got there first.', what: 'Paste the long email and ask what they actually want from you.' },
-  afternoon: { at: [14, 35], line: 'The spreadsheet is winning.', what: 'Say what the column should do in plain words. Get the formula back.' },
-  evening: { at: [18, 50], line: 'Three eggs, half a leek, no plan.', what: 'List what’s in the fridge and ask for one dinner. Just the one.' },
-  night: { at: [23, 40], line: 'Everyone you’d ask is asleep.', what: 'Ask why the washing machine says E18, or how long rice keeps.' },
+  morning: { at: 8 * 60 + 14, line: 'The inbox got there first.', what: 'Paste the long email and ask what they actually want from you.' },
+  afternoon: { at: 14 * 60 + 35, line: 'The spreadsheet is winning.', what: 'Say what the column should do in plain words. Get the formula back.' },
+  evening: { at: 18 * 60 + 50, line: 'Three eggs, half a leek, no plan.', what: 'List what’s in the fridge and ask for one dinner. Just the one.' },
+  night: { at: 23 * 60 + 40, line: 'Everyone you’d ask is asleep.', what: 'Ask why the washing machine says E18, or how long rice keeps.' },
 };
 const slotAt = h => h < 5 || h >= 22 ? 'night' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
 
 const room = document.querySelector('.room'), cv = room.querySelector('canvas'), ctx = cv.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pet = { x: 56, goal: 90, face: 1, legs: 0, look: 0 };
-let t = 0, picked, led = false;
+const pet = { x: 0, goal: 0, face: 1, legs: 0, look: 0 };
+let t = 0, picked, led = false, paused = still;
+let gap = 0;                                // hidden on each side until the picture opens to the full width
 
 function drawScene() {
   const slot = room.dataset.slot, c = ROOM[slot], W = cv.width, H = cv.height;
+  // on a wide screen the furniture stays together in the middle
+  const left = Math.max(gap, (W >> 1) - 141), right = Math.min(W - gap, (W >> 1) + 141), roomy = right - left > 200;
   const r = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
   const disc = (x, y, rad, col) => { for (let j = -rad; j <= rad; j++) { const w = Math.round(Math.sqrt(rad * rad + rad - j * j)); r(x - w, y + j, w * 2, 1, col); } };
   ctx.clearRect(0, 0, W, H);
   const top = H - 30;                       // desk surface
-  const ww = Math.min(118, W - 12), wx = Math.max(6, W - 166), wy = 2, wh = 78;
+  const ww = Math.min(118, right - left - 12), wx = Math.max(left + 6, right - 166), wy = 2, wh = 78;
 
   // window
-  r(wx - 1, wy + 3, ww + 5, wh + 2, c.rim);
+  r(wx + 4, wy + 3, ww, wh + 2, c.rim);
   r(wx, wy, ww, wh, c.frame);
   const ix = wx + 4, iy = wy + 4, iw = ww - 8, ih = wh - 10;
   ctx.save();
@@ -126,7 +129,7 @@ function drawScene() {
   r(wx - 4, wy + wh + 4, ww + 8, 2, c.rim);
 
   // lamp light on the wall
-  const roomy = W > 200, lx = W - 21, on = roomy && c.lit > 0;
+  const lx = right - 21, on = roomy && c.lit > 0;
   if (on) [38, 28, 18].forEach(rad => disc(lx, top - 30, rad, 'rgba(255,212,81,.12)'));
 
   // cat, minding the street
@@ -141,7 +144,7 @@ function drawScene() {
   for (let x = W - 64; x > -60; x -= 64) { r(x, top + 11, 1, 19, c.rim); r(x + 27, top + 16, 11, 2, c.edge); }
 
   // monitor
-  const mx = roomy ? W - 106 : W - 70, my = top - 46;
+  const mx = right - (roomy ? 106 : 70), my = top - 46;
   r(mx + 26, top - 6, 12, 8, '#1d0a20'); r(mx + 17, top + 1, 30, 3, INK); r(mx + 17, top + 4, 30, 1, c.front);
   r(mx, my, 64, 42, INK); r(mx + 1, my + 1, 62, 1, '#5b3363');
   const sx = mx + 3, sy = my + 3;
@@ -186,7 +189,7 @@ function drawScene() {
 
   if (roomy) {
     // books and a cactus on the far end
-    const bx = 10;
+    const bx = left + 10;
     r(bx, top - 1, 40, 6, '#dd3c1c'); r(bx + 3, top - 1, 2, 6, '#ffd451'); r(bx + 39, top, 1, 4, '#fff');
     r(bx + 4, top - 7, 33, 6, '#fff4e6'); r(bx + 30, top - 7, 3, 6, '#ff7a2b');
     r(bx + 2, top - 12, 37, 5, INK); r(bx + 6, top - 12, 1, 5, '#ffa24d');
@@ -224,10 +227,12 @@ function drawHeart(x, y) {
 }
 
 function size() {
-  const dpr = devicePixelRatio || 1, w = room.clientWidth;
-  const s = Math.round((w < 520 ? 3 : w < 900 ? 4 : Math.max(3, Math.floor(w / 302))) * dpr) / dpr;
+  const dpr = devicePixelRatio || 1, w = room.clientWidth, side = -parseFloat(getComputedStyle(room).marginLeft) || 0;
+  const s = Math.round(Math.min(innerHeight < 800 ? 3 : 9, Math.max(3, Math.floor((w - 2 * side) / 302))) * dpr) / dpr;
   cv.width = Math.ceil(w / s);
   cv.height = 128;
+  gap = Math.ceil(side / s);
+  if (!pet.x) pet.x = pet.goal = Math.max(gap + 40, (cv.width >> 1) - 70);
   cv.style.width = cv.width * s + 'px';
   cv.style.height = cv.height * s + 'px';
   room.style.setProperty('--scene', cv.style.height);
@@ -235,39 +240,82 @@ function size() {
 }
 
 const clock = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
-const picks = room.querySelectorAll('.slots button');
-function tell() {
-  const d = new Date(), now = slotAt(d.getHours()), slot = picked ?? now, s = SLOTS[slot];
-  if (slot !== now) d.setHours(...s.at);
-  room.dataset.slot = slot;
+const face = min => clock.formatToParts(new Date(2000, 0, 1, 0, min)).filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim();
+const picks = room.querySelectorAll('.slots [value]'), tellBox = room.querySelector('.tell');
+let shown, said, lap = 0, passing = false;
+
+// words come in one after another
+function speak(el, text) {
+  el.replaceChildren(...text.split(' ').flatMap((word, i) => {
+    const span = document.createElement('span');
+    span.className = 'in';
+    span.style.animationDelay = i * 60 + 'ms';
+    span.textContent = word;
+    return i ? [' ', span] : [span];
+  }));
+}
+
+// one minute of the day: the clock, and the light in the room
+function light(min) {
+  shown = min % 1440;
+  const slot = slotAt(Math.floor(shown / 60));
+  if (tellBox) tellBox.querySelector('.clock').textContent = `It’s ${face(shown)}.`;
+  if (slot !== room.dataset.slot) { room.dataset.slot = slot; drawScene(); }
+}
+
+// Pick another time and the hours run past until it gets there.
+function tell(picking) {
+  if (passing && !picking) return;
+  const d = new Date(), now = slotAt(d.getHours()), slot = picked ?? now;
+  const to = slot === now ? d.getHours() * 60 + d.getMinutes() : SLOTS[slot].at;
+  const start = shown ?? to, wait = (to - start + 1440) % 1440, me = ++lap;
   picks.forEach(b => b.setAttribute('aria-pressed', b.value === slot));
-  if (!picks.length) return;
-  room.querySelector('.clock').textContent = `It’s ${clock.formatToParts(d).filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim()}.`;
-  room.querySelector('.line').textContent = s.line;
-  room.querySelector('.what').textContent = s.what;
+  const words = () => tellBox && ['line', 'what'].forEach(k => speak(tellBox.querySelector('.' + k), SLOTS[slot][k]));
+  const settle = () => {
+    passing = false;
+    light(to);
+    tellBox?.classList.remove('passing');
+    if (said !== slot) words();
+    said = slot;
+  };
+  if (still || wait < 2) return settle();
+  passing = true;
+  said = null;
+  tellBox?.classList.add('passing');
+  words();                                  // still hidden, but the heading takes its new width now and not when the clock stops
+  const t0 = performance.now(), ms = 500 + wait;
+  requestAnimationFrame(function step(at) {
+    if (me !== lap) return;
+    const k = Math.min(1, Math.max(0, at - t0) / ms);
+    if (k === 1) return settle();
+    light(Math.round(start + wait * k * k * (3 - 2 * k)));
+    requestAnimationFrame(step);
+  });
 }
 
 function tick() {
   t++;
-  if (!led && t % 40 === 0) pet.goal = Math.random() * (cv.width - 24);
-  const gap = Math.max(2, Math.min(cv.width - 22, pet.goal)) - pet.x;
-  pet.legs = Math.abs(gap) < 3 ? 0 : 1 + t % 2;
-  if (pet.legs) { pet.face = Math.sign(gap); pet.x += pet.face * 2; }
+  if (!led && t % 40 === 0) pet.goal = gap + Math.random() * (cv.width - 2 * gap);
+  const way = Math.max(gap + 2, Math.min(cv.width - gap - 22, pet.goal)) - pet.x;
+  pet.legs = Math.abs(way) < 3 ? 0 : 1 + t % 2;
+  if (pet.legs) { pet.face = Math.sign(way); pet.x += pet.face * 2; }
   pet.look = pet.legs ? pet.face : 0;
   drawScene();
 }
 
-picks.forEach(b => b.addEventListener('click', () => { picked = b.value; tell(); drawScene(); }));
+picks.forEach(b => b.addEventListener('click', () => { picked = b.value; tell(true); }));
+const stop = room.querySelector('.pause');
+stop?.addEventListener('click', () => { paused = !paused; stop.setAttribute('aria-pressed', paused); });
 room.addEventListener('pointermove', e => {
   led = e.pointerType === 'mouse';
   if (led) pet.goal = (e.clientX - cv.getBoundingClientRect().left) / cv.clientWidth * cv.width - 9;
 });
 room.addEventListener('pointerleave', () => { led = false; });
 
-tell();
 size();
+tell();
 new ResizeObserver(size).observe(room);
 setInterval(() => { tell(); if (still) drawScene(); }, 5000);
 let seen;
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(room);
-if (!still) setInterval(() => seen && tick(), 140);
+setInterval(() => seen && !paused && tick(), 140);

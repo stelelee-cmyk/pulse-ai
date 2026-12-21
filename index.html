@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pulse AI, a chat assistant for Windows</title>
 <meta name="description" content="Pulse AI is a chat assistant for your Windows PC. Give it a half-finished thought and get back something you can use.">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#faf9f5">
 <link rel="canonical" href="https://stelelee-cmyk.github.io/pulse-ai/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stelelee-cmyk.github.io/pulse-ai/">
@@ -19,74 +19,48 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="auth.js" defer></script>
 <script src="room.js" defer></script>
 <script src="demo.js" defer></script>
+<script src="words.js" defer></script>
 </head>
 <body>
 
 <header class="top">
   <nav aria-label="Main">
-    <a class="pill" href="#try">Try it</a>
     <a class="pill" href="#plans">Plans</a>
+    <a class="pill" href="#try">Try it</a>
     <a class="pill" href="#questions">Questions</a>
   </nav>
   <a class="logo" href="./" aria-label="Pulse AI, home"><img src="icon.svg" alt=""><b>Pulse AI</b></a>
   <div class="me">
     <a class="pill" href="login.html">Log in</a>
-    <a class="pill on" href="login.html#new">Start free</a>
+    <a class="pill" href="login.html">Start free</a>
   </div>
 </header>
 
 <main>
 
-<h1 class="open"><b>Pulse AI is a chat assistant for your Windows PC.</b> Give it a half-finished thought, typos and all, and get back a letter, a formula or a plan for dinner.</h1>
+<h1 class="open"><b>Pulse AI is a chat assistant for your Windows PC.</b> <span class="fix" data-now="Gvie">Give</span> it a <span class="fix" data-now="half-finihsed">half-finished</span> <span class="fix" data-now="thuoght">thought</span>, <span class="fix" data-now="tpyos">typos</span> and all, and get back a letter, a <span class="fix" data-now="fromula">formula</span> or a plan for <span class="fix" data-now="dinenr">dinner</span>.</h1>
 
 <section class="room" data-slot="morning">
   <canvas role="img" aria-label="A desk by a window. A cat sits on the sill looking out at the city, a small orange heart walks along the desk, and Pulse is open on the monitor."></canvas>
   <div class="tell">
     <h2><span class="clock">It’s 8:14.</span> <span class="line">The inbox got there first.</span></h2>
     <p class="what">Paste the long email and ask what they actually want from you.</p>
-    <a class="btn start" href="login.html#new">Start free</a>
+    <a class="btn start" href="login.html">Start free</a>
     <a class="btn quiet" href="#try">Try it here</a>
   </div>
-  <div class="slots" role="group" aria-label="Time of day">
-    <button type="button" value="morning" aria-pressed="true">Morning</button>
-    <button type="button" value="afternoon" aria-pressed="false">Afternoon</button>
-    <button type="button" value="evening" aria-pressed="false">Evening</button>
-    <button type="button" value="night" aria-pressed="false">Night</button>
-  </div>
-</section>
-
-<section id="try">
-  <div class="head">
-    <h2>Say it badly</h2>
-    <p>Typos, half a sentence, no please or thank you. Pick one, or type your own.</p>
-  </div>
-  <div class="win">
-    <div class="win-top"><img src="icon.svg" alt="">Pulse AI
-      <svg viewBox="0 0 36 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 3.5h6M15.5.5h5v5h-5zM30 .5l5 5M35 .5l-5 5"/></svg>
+  <div class="slots">
+    <div role="group" aria-label="Time of day">
+      <button type="button" value="morning" aria-pressed="true">Morning</button>
+      <button type="button" value="afternoon" aria-pressed="false">Day</button>
+      <button type="button" value="evening" aria-pressed="false">Evening</button>
+      <button type="button" value="night" aria-pressed="false">Night</button>
     </div>
-    <div class="log" role="log" tabindex="0" aria-label="Sample conversation">
-      <div class="you">landlord. rent late 3 days. polite not grovelly</div>
-      <div class="pulse"><img src="icon.svg" alt="Pulse"><div>
-        <p>Hi, just to let you know this month’s rent will be three days late. You’ll have the full amount by then.</p>
-        <p>Sorry for the wait, and thanks for bearing with me.</p>
-      </div></div>
-    </div>
-    <form class="ask">
-      <label class="vh" for="msg">Message Pulse</label>
-      <input id="msg" autocomplete="off" maxlength="200" placeholder="Type your own">
-      <button aria-label="Send"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"/></svg></button>
-    </form>
-  </div>
-  <div class="asks">
-    <button type="button"><img src="art/letter.png" alt="" width="640" height="480"><b>landlord. rent late 3 days. polite not grovelly</b></button>
-    <button type="button"><img src="art/bread.png" alt="" width="640" height="480"><b>why does my bread go flat??</b></button>
-    <button type="button"><img src="art/sheet.png" alt="" width="640" height="480"><b>excel sum B but only if A says paid</b></button>
-    <button type="button"><img src="art/teeth.png" alt="" width="640" height="480"><b>is “per my last email” rude</b></button>
+    <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/><path d="M4 2l8 5-8 5z"/></svg></button>
   </div>
 </section>
 
@@ -105,7 +79,7 @@
         <div><dt>Messages</dt><dd>A few a day</dd></div>
         <div><dt>Card</dt><dd>Not needed</dd></div>
       </dl>
-      <a class="btn quiet" data-plan="free" href="login.html#new">Start free</a>
+      <a class="btn quiet" data-plan="free" href="login.html">Start free</a>
     </article>
     <article>
       <svg class="lives" data-n="2" viewBox="0 0 25 6" aria-hidden="true"><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
@@ -116,7 +90,7 @@
         <div><dt>Messages</dt><dd>A full working day</dd></div>
         <div><dt>Paid</dt><dd>Monthly</dd></div>
       </dl>
-      <a class="btn quiet" data-plan="pro" href="login.html?plan=pro#new">Choose Pro</a>
+      <a class="btn quiet" data-plan="pro" href="login.html?plan=pro">Choose Pro</a>
     </article>
     <article>
       <svg class="lives" data-n="3" viewBox="0 0 25 6" aria-hidden="true"><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
@@ -127,10 +101,38 @@
         <div><dt>Messages</dt><dd>The most we offer</dd></div>
         <div><dt>Paid</dt><dd>Monthly</dd></div>
       </dl>
-      <a class="btn quiet" data-plan="max" href="login.html?plan=max#new">Choose Max</a>
+      <a class="btn quiet" data-plan="max" href="login.html?plan=max">Choose Max</a>
     </article>
   </div>
   <p class="fine">Paying opens together with the Windows app. Pick Pro or Max now and it’s noted on your account. Nothing is charged.</p>
+</section>
+
+<section id="try">
+  <h2 class="say" aria-label="Say it badly">Say it <i>b</i><i>a</i><i>d</i><i>l</i><i>y</i></h2>
+  <p class="sub">Typos, half a sentence, no please or thank you. Pick one, or type your own.</p>
+  <div class="asks">
+    <button type="button"><img src="art/letter.png" alt="" width="640" height="800"><b>landlord. rent late 3 days. polite not grovelly</b></button>
+    <button type="button"><img src="art/bread.png" alt="" width="640" height="800"><b>why does my bread go flat??</b></button>
+    <button type="button"><img src="art/sheet.png" alt="" width="640" height="800"><b>excel sum B but only if A says paid</b></button>
+    <button type="button"><img src="art/teeth.png" alt="" width="640" height="800"><b>is “per my last email” rude</b></button>
+  </div>
+  <div class="win">
+    <div class="win-top"><img src="icon.svg" alt="">Pulse AI
+      <svg viewBox="0 0 36 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 3.5h6M15.5.5h5v5h-5zM30 .5l5 5M35 .5l-5 5"/></svg>
+    </div>
+    <div class="log" role="log" tabindex="0" aria-label="Sample conversation">
+      <div class="you">landlord. rent late 3 days. polite not grovelly</div>
+      <div class="pulse"><img src="icon.svg" alt="Pulse"><div>
+        <p>Hi, just to let you know this month’s rent will be three days late. You’ll have the full amount by then.</p>
+        <p>Sorry for the wait, and thanks for bearing with me.</p>
+      </div></div>
+    </div>
+    <form class="ask">
+      <label class="vh" for="msg">Message Pulse</label>
+      <input id="msg" autocomplete="off" maxlength="200" placeholder="Type your own">
+      <button aria-label="Send"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"/></svg></button>
+    </form>
+  </div>
 </section>
 
 </main>
@@ -147,8 +149,9 @@
   <small>© 2026 Pulse AI</small>
   <div class="foot">
     <p>The Windows app is still being built. When it’s ready, the download will be right here.</p>
-    <p class="me"><a href="login.html">Log in</a><a href="login.html#new">Create an account</a></p>
+    <p class="me"><a href="login.html">Log in or sign up</a></p>
   </div>
+  <canvas class="beat" aria-hidden="true"></canvas>
 </footer>
 
 </body>

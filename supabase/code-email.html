@@ -1,0 +1,9 @@
+<!-- The email that carries the login code. A copy of what is set in Supabase under Authentication, Emails:
+     new addresses get "Confirm sign up", known ones get "Magic link or OTP", so both use this text.
+     Subject: {{ .Token }} is your Pulse AI code -->
+<div style="max-width: 440px; padding: 24px; color: #141413; font: 16px/1.5 Georgia, serif">
+  <p style="margin: 0 0 16px">Here’s your Pulse AI code:</p>
+  <p style="margin: 0 0 16px; font-size: 36px; line-height: 1.2; letter-spacing: 6px">{{ .Token }}</p>
+  <p style="margin: 0 0 24px">Type it on the Pulse AI page. It works once, for the next hour.</p>
+  <p style="margin: 0; color: #5e5d59; font-size: 14px">Didn’t ask for this? Ignore it and nothing happens.</p>
+</div>

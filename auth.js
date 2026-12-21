@@ -1,81 +1,97 @@
 // Where accounts live. Both values are public by design: what a visitor can read
 // or change is decided by the rules in supabase/schema.sql.
-const SUPABASE_URL = '';
-const SUPABASE_KEY = '';
+const SUPABASE_URL = 'https://btmsmiomzbxdnqeozchd.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Z1rFlSVNR7e9FOIVlOJxLg_Ogh_w4mC';
 
 {
   const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
   const NAMES = { free: 'Free', pro: 'Pro', max: 'Max' };
   const asked = new URLSearchParams(location.search).get('plan');
   const picked = Object.hasOwn(NAMES, asked) ? asked : null;
-  const db = SUPABASE_URL && window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const CLOSED = 'Accounts aren’t open yet. Check back soon.';
+  const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const BROKEN = 'This page didn’t load properly. Refresh it and try again.';
 
   // Every page: someone who is logged in gets their account instead of "Log in".
   let known = false;
   try { known = Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch {}
   if (known) {
-    $$('.me').forEach(el => { el.innerHTML = '<a class="pill on" href="account.html">Your account</a>'; });
+    $$('.me').forEach(el => { el.innerHTML = '<a class="pill" href="account.html">Your account</a>'; });
     $$('.start').forEach(a => { a.textContent = 'Your account'; a.href = 'account.html'; });
     $$('[data-plan]').forEach(a => { a.href = `account.html?plan=${a.dataset.plan}`; });
   }
 
   const door = $('#door');
-  if (door) {
-    const go = $('#door .btn'), bad = $('.bad'), note = $('.note');
+  if (door && !db) $('.bad').textContent = BROKEN;
+  if (door && db) {
+    const code = $('#code'), bad = $('.bad'), note = $('.note');
     const next = 'account.html' + (picked ? `?plan=${picked}` : '');
-    const isNew = () => location.hash === '#new';
     const SAY = {
-      invalid_credentials: 'That email and password don’t match.',
-      user_already_exists: 'There’s already an account with that email. Log in instead.',
-      email_exists: 'There’s already an account with that email. Log in instead.',
       email_address_invalid: 'That email address doesn’t look right.',
-      weak_password: 'Pick a longer password, or one that’s harder to guess.',
+      email_address_not_authorized: 'Accounts aren’t open yet. Check back soon.',
+      otp_expired: 'That code didn’t work. Check it, or send a new one.',
+      over_email_send_rate_limit: 'We can’t send another code just yet. Wait a minute, then try again.',
       over_request_rate_limit: 'Too many tries. Wait a minute, then try again.',
     };
 
-    const mode = () => {
-      go.textContent = isNew() ? 'Create account' : 'Log in';
-      $('#door h1').textContent = isNew() ? 'Create your account' : 'Log in';
-      $('.swap').innerHTML = isNew() ? 'Already have one? <a href="#">Log in</a>' : 'New here? <a href="#new">Create an account</a>';
-      door.password.autocomplete = isNew() ? 'new-password' : 'current-password';
-      $('.hint').hidden = !isNew();
-      bad.textContent = '';
+    // The address the code went to sits in the history entry, so a reload keeps it and Back returns to the first step.
+    const show = moved => {
+      const to = history.state?.email;
+      door.hidden = !!to;
+      code.hidden = !to;
+      code.code.value = bad.textContent = '';
+      $('.to').textContent = to ?? '';
+      if (moved) (to ? code.code : door.email).focus();
     };
-    addEventListener('hashchange', mode);
-    mode();
-
-    if (!db) {
-      note.textContent = CLOSED;
-      note.hidden = false;
-      door.querySelectorAll('input, button').forEach(el => { el.disabled = true; });
-    } else {
-      // login.html keeps this locked: a submit before this script runs would put the password in the address bar
+    // Runs one request with the button locked. True when it worked.
+    const ask = async (form, request) => {
+      const go = form.querySelector('.btn');
+      bad.textContent = '';
+      go.disabled = true;
+      const { error } = await request();
       go.disabled = false;
-      if (picked && picked !== 'free') {
-        note.textContent = `You picked ${NAMES[picked]}. Once you’re in, it’s noted on your account. Nothing is charged.`;
-        note.hidden = false;
-      }
-      db.auth.getSession().then(({ data }) => { if (data.session) location.replace(next); });
-    }
+      if (!error) return true;
+      console.error(error);
+      bad.textContent = error.name === 'AuthRetryableFetchError' && !error.status ? 'Couldn’t reach the server. Check your connection and try again.'
+        : SAY[error.code] ?? 'Something went wrong on our side. Try again in a moment.';
+    };
+    const send = email => db.auth.signInWithOtp({ email, options: { emailRedirectTo: new URL(next, location).href } });
 
     door.addEventListener('submit', async e => {
       e.preventDefault();
-      bad.textContent = '';
-      go.disabled = true;
-      const who = { email: door.email.value.trim(), password: door.password.value };
-      const { data, error } = isNew() ? await db.auth.signUp(who) : await db.auth.signInWithPassword(who);
-      if (data.session) return location.replace(next);
-      go.disabled = false;
-      bad.textContent = !error ? 'Almost there. Open the link we just sent to your email.'
-        : error.name === 'AuthRetryableFetchError' ? 'Couldn’t reach the server. Check your connection and try again.'
-        : SAY[error.code] ?? error.message;
+      const email = door.email.value.trim();
+      if (!await ask(door, () => send(email))) return;
+      history.pushState({ email }, '');
+      show(true);
     });
+    code.addEventListener('submit', async e => {
+      e.preventDefault();
+      const token = code.code.value.replace(/\D/g, '');
+      if (await ask(code, () => db.auth.verifyOtp({ email: history.state.email, token, type: 'email' }))) location.replace(next);
+      else code.code.select();
+    });
+    $('#resend').addEventListener('click', async () => {
+      if (!await ask(code, () => send(history.state.email))) return;
+      code.code.value = '';
+      code.code.focus();
+      $('#resend').textContent = 'New code sent';
+      setTimeout(() => { $('#resend').textContent = 'Send a new code'; }, 4000);
+    });
+    $('#back').addEventListener('click', () => history.back());
+    addEventListener('popstate', () => show(true));
+
+    if (picked && picked !== 'free') {
+      note.textContent = `You picked ${NAMES[picked]}. Once you’re in, it’s noted on your account. Nothing is charged.`;
+      note.hidden = false;
+    }
+    show();
+    // login.html keeps this locked: a submit before this script runs would put the email in the address bar
+    door.querySelector('.btn').disabled = false;
+    db.auth.getSession().then(({ data }) => { if (data.session) location.replace(next); });
   }
 
   if ($('#account')) (async () => {
     const bad = $('.bad'), out = $('#out'), wanted = $('.wanted');
-    if (!db) { bad.textContent = CLOSED; return; }
+    if (!db) { bad.textContent = BROKEN; return; }
     const { data: { session } } = await db.auth.getSession();
     if (!session) return location.replace('login.html');
 
