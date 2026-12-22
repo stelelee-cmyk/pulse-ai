@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>
   // login.html#new is the sign-up side. Set before the first paint, so "Start free" never flashes the other one.
   (onhashchange = () => document.documentElement.classList.toggle('new', location.hash === '#new'))();
 </script>
-<script src="room.js" defer></script>
+<script src="room.js?v=2" defer></script>
 <script src="vendor/supabase-2.120.0.js" defer></script>
-<script src="auth.js" defer></script>
+<script src="auth.js?v=2" defer></script>
 </head>
 <body>
 
