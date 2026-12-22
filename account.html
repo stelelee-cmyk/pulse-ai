@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="vendor/supabase-2.120.0.js" defer></script>
-<script src="auth.js?v=3" defer></script>
+<script src="auth.js?v=4" defer></script>
 </head>
 <body>
 
@@ -20,10 +20,14 @@
 </header>
 
 <main class="account" id="account">
-  <h1>Your account</h1>
+  <div class="card">
+    <span class="face" aria-hidden="true" hidden></span>
+    <div><h1>Your account</h1><p class="email"></p></div>
+  </div>
   <p class="bad" role="alert"></p>
   <dl hidden>
-    <div><dt>Email</dt><dd class="email"></dd></div>
+    <div><dt>Picture</dt><dd><label class="btn quiet">Choose a picture<input class="vh" id="photo" type="file" accept="image/*"></label> <button type="button" class="link" id="nophoto">Remove</button></dd></div>
+    <div><dt>Name</dt><dd><form id="rename"><label><span class="vh">Name</span><input name="name" autocomplete="name" maxlength="60" pattern=".*\S.*" required></label><button class="btn quiet">Save</button> <span role="status"></span></form></dd></div>
     <div><dt>Plan</dt><dd><b class="plan"></b> <a href="./#plans">Change plan</a></dd></div>
     <div class="wanted" hidden><dt>You asked for</dt><dd><b></b> <button type="button" class="link">Never mind</button><small>Paying isn’t open yet, so nothing is charged and your plan stays the same for now.</small></dd></div>
     <div><dt>Windows app</dt><dd>Still being built. You’ll log in to it with this account.</dd></div>

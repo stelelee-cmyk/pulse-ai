@@ -14,18 +14,18 @@
 <meta property="og:image" content="https://stelelee-cmyk.github.io/pulse-ai/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The two hands from Michelangelo’s Creation of Adam reach for an orange tile with the Pulse sign on it. The headline says: Michelangelo left a gap. Pulse fills it in.">
+<meta property="og:image:alt" content="The orange Pulse sign glowing in the dark above the name Pulse AI.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Changed a .css or .js? Raise v on all three pages: browsers hold on to the old file for ten minutes. -->
-<link rel="stylesheet" href="style.css?v=3">
-<script src="auth.js?v=3" defer></script>
-<script src="tile.js?v=3" defer></script>
-<script src="demo.js?v=3" defer></script>
-<script src="words.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="auth.js?v=4" defer></script>
+<script src="film.js?v=4" defer></script>
+<script src="demo.js?v=4" defer></script>
+<script src="words.js?v=4" defer></script>
 </head>
 <body>
 
@@ -46,11 +46,12 @@
 
 <h1 class="open"><b>Pulse AI is a chat assistant for your Windows PC.</b> <span class="fix" data-now="Gvie">Give</span> it a <span class="fix" data-now="half-finihsed">half-finished</span> <span class="fix" data-now="thuoght">thought</span>, <span class="fix" data-now="tpyos">typos</span> and all, and get back a letter, a <span class="fix" data-now="fromula">formula</span> or a plan for <span class="fix" data-now="dinenr">dinner</span>.</h1>
 
-<section class="reach">
-  <div class="hands" role="img" aria-label="The two hands from Michelangelo’s Creation of Adam, reaching for the Pulse sign turning in the gap between them."><img class="adam" src="art/adam.webp" alt="" width="844" height="318"><img class="tile" src="icon.svg" alt=""><img class="god" src="art/god.webp" alt="" width="784" height="356"></div>
-  <h2>Michelangelo left a gap. <span>Pulse fills it in.</span></h2>
+<p class="go"><a class="btn start" href="login.html#new">Start free</a> <a class="btn quiet" href="#try">Try it here</a></p>
+
+<section class="film">
+  <picture><source media="(max-width: 760px)" srcset="art/film-tall.webp"><img src="art/film.webp" alt="A short film. The Pulse sign lights up, a badly typed question about flat bread gets a clear answer, and the words go by: Pulse writes, Pulse counts, Pulse cooks."></picture>
+  <video muted loop playsinline preload="none" aria-hidden="true"><source media="(max-width: 760px)" src="art/film-tall.mp4" type="video/mp4"><source src="art/film.mp4" type="video/mp4"></video>
   <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/><path d="M4 2l8 5-8 5z"/></svg></button>
-  <p><a class="btn start" href="login.html#new">Start free</a> <a class="btn quiet" href="#try">Try it here</a></p>
 </section>
 
 <section id="plans">
@@ -62,7 +63,7 @@
     <article>
       <svg class="marks" data-n="1" viewBox="0 0 33 15.4" aria-hidden="true"><defs><path id="m" d="M1.5 1.5l5.9 6.2-5.9 6.2"/></defs><use href="#m"/><use href="#m" x="12"/><use href="#m" x="24"/></svg>
       <h3>Free</h3>
-      <p class="price"><b>$0</b></p>
+      <p class="price"><b>€0</b></p>
       <p>For the odd question.</p>
       <dl>
         <div><dt>Messages</dt><dd>A few a day</dd></div>
@@ -73,7 +74,7 @@
     <article>
       <svg class="marks" data-n="2" viewBox="0 0 33 15.4" aria-hidden="true"><use href="#m"/><use href="#m" x="12"/><use href="#m" x="24"/></svg>
       <h3>Pro</h3>
-      <p class="price"><b>$20</b> a month</p>
+      <p class="price"><b>€5</b> a month</p>
       <p>For asking all day at work.</p>
       <dl>
         <div><dt>Messages</dt><dd>A full working day</dd></div>
@@ -84,7 +85,7 @@
     <article>
       <svg class="marks" data-n="3" viewBox="0 0 33 15.4" aria-hidden="true"><use href="#m"/><use href="#m" x="12"/><use href="#m" x="24"/></svg>
       <h3>Max</h3>
-      <p class="price"><b>$100</b> a month</p>
+      <p class="price"><b>€25</b> a month</p>
       <p>For when Pro runs out by lunch.</p>
       <dl>
         <div><dt>Messages</dt><dd>The most we offer</dd></div>

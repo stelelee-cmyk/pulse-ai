@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>
   // login.html#new is the sign-up side. Set before the first paint, so "Start free" never flashes the other one.
   (onhashchange = () => document.documentElement.classList.toggle('new', location.hash === '#new'))();
 </script>
-<script src="tile.js?v=3" defer></script>
+<script src="film.js?v=4" defer></script>
 <script src="vendor/supabase-2.120.0.js" defer></script>
-<script src="auth.js?v=3" defer></script>
+<script src="auth.js?v=4" defer></script>
 </head>
 <body>
 
@@ -28,6 +28,7 @@
   <form id="door">
     <h1><span class="login">Log in</span><span class="signup">Create your account</span></h1>
     <p class="note" hidden></p>
+    <label class="signup">Name <input name="name" autocomplete="name" maxlength="60" pattern=".*\S.*" required></label>
     <label>Email <input name="email" type="email" autocomplete="email" required></label>
     <label>Password <input name="password" type="password" autocomplete="current-password" minlength="8" required> <small class="signup">At least 8 characters.</small></label>
     <label class="peek"><input type="checkbox" autocomplete="off"> Show password</label>
@@ -36,8 +37,9 @@
     <p class="login">New here? <a href="#new">Create an account</a></p>
     <p class="signup">Already have an account? <a href="#">Log in</a></p>
   </form>
-  <div class="reach">
-    <div class="hands" aria-hidden="true"><img class="adam" src="art/adam.webp" alt="" width="844" height="318"><img class="tile" src="icon.svg" alt=""><img class="god" src="art/god.webp" alt="" width="784" height="356"></div>
+  <div class="film">
+    <img src="art/film-tall.webp" alt="" loading="lazy">
+    <video muted loop playsinline preload="none" aria-hidden="true" src="art/film-tall.mp4"></video>
     <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/><path d="M4 2l8 5-8 5z"/></svg></button>
   </div>
 </main>
