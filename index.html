@@ -11,21 +11,21 @@
 <meta property="og:url" content="https://stelelee-cmyk.github.io/pulse-ai/">
 <meta property="og:title" content="Pulse AI">
 <meta property="og:description" content="A chat assistant for your Windows PC. Give it a half-finished thought and get back something you can use.">
-<meta property="og:image" content="https://stelelee-cmyk.github.io/pulse-ai/og.png">
+<meta property="og:image" content="https://stelelee-cmyk.github.io/pulse-ai/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A pixel art desk by a window at night. The headline says: It’s 11:40. Everyone you’d ask is asleep.">
+<meta property="og:image:alt" content="The two hands from Michelangelo’s Creation of Adam reach for an orange tile with the Pulse sign on it. The headline says: Michelangelo left a gap. Pulse fills it in.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Changed a .css or .js? Raise v on all three pages: browsers hold on to the old file for ten minutes. -->
-<link rel="stylesheet" href="style.css?v=2">
-<script src="auth.js?v=2" defer></script>
-<script src="room.js?v=2" defer></script>
-<script src="demo.js?v=2" defer></script>
-<script src="words.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="auth.js?v=3" defer></script>
+<script src="tile.js?v=3" defer></script>
+<script src="demo.js?v=3" defer></script>
+<script src="words.js?v=3" defer></script>
 </head>
 <body>
 
@@ -46,23 +46,11 @@
 
 <h1 class="open"><b>Pulse AI is a chat assistant for your Windows PC.</b> <span class="fix" data-now="Gvie">Give</span> it a <span class="fix" data-now="half-finihsed">half-finished</span> <span class="fix" data-now="thuoght">thought</span>, <span class="fix" data-now="tpyos">typos</span> and all, and get back a letter, a <span class="fix" data-now="fromula">formula</span> or a plan for <span class="fix" data-now="dinenr">dinner</span>.</h1>
 
-<section class="room" data-slot="morning">
-  <canvas role="img" aria-label="A desk by a window. A cat sits on the sill looking out at the city, a small orange heart walks along the desk, and Pulse is open on the monitor."></canvas>
-  <div class="tell">
-    <h2><span class="clock">It’s 8:14.</span> <span class="line">The inbox got there first.</span></h2>
-    <p class="what">Paste the long email and ask what they actually want from you.</p>
-    <a class="btn start" href="login.html#new">Start free</a>
-    <a class="btn quiet" href="#try">Try it here</a>
-  </div>
-  <div class="slots">
-    <div role="group" aria-label="Time of day">
-      <button type="button" value="morning" aria-pressed="true">Morning</button>
-      <button type="button" value="afternoon" aria-pressed="false">Day</button>
-      <button type="button" value="evening" aria-pressed="false">Evening</button>
-      <button type="button" value="night" aria-pressed="false">Night</button>
-    </div>
-    <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/><path d="M4 2l8 5-8 5z"/></svg></button>
-  </div>
+<section class="reach">
+  <div class="hands" role="img" aria-label="The two hands from Michelangelo’s Creation of Adam, reaching for the Pulse sign turning in the gap between them."><img class="adam" src="art/adam.webp" alt="" width="844" height="318"><img class="tile" src="icon.svg" alt=""><img class="god" src="art/god.webp" alt="" width="784" height="356"></div>
+  <h2>Michelangelo left a gap. <span>Pulse fills it in.</span></h2>
+  <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/><path d="M4 2l8 5-8 5z"/></svg></button>
+  <p><a class="btn start" href="login.html#new">Start free</a> <a class="btn quiet" href="#try">Try it here</a></p>
 </section>
 
 <section id="plans">
@@ -72,7 +60,7 @@
   </div>
   <div class="plans">
     <article>
-      <svg class="lives" data-n="1" viewBox="0 0 25 6" aria-hidden="true"><defs><path id="h" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></defs><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
+      <svg class="marks" data-n="1" viewBox="0 0 33 15.4" aria-hidden="true"><defs><path id="m" d="M1.5 1.5l5.9 6.2-5.9 6.2"/></defs><use href="#m"/><use href="#m" x="12"/><use href="#m" x="24"/></svg>
       <h3>Free</h3>
       <p class="price"><b>$0</b></p>
       <p>For the odd question.</p>
@@ -83,7 +71,7 @@
       <a class="btn quiet" data-plan="free" href="login.html#new">Start free</a>
     </article>
     <article>
-      <svg class="lives" data-n="2" viewBox="0 0 25 6" aria-hidden="true"><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
+      <svg class="marks" data-n="2" viewBox="0 0 33 15.4" aria-hidden="true"><use href="#m"/><use href="#m" x="12"/><use href="#m" x="24"/></svg>
       <h3>Pro</h3>
       <p class="price"><b>$20</b> a month</p>
       <p>For asking all day at work.</p>
@@ -94,7 +82,7 @@
       <a class="btn quiet" data-plan="pro" href="login.html?plan=pro#new">Choose Pro</a>
     </article>
     <article>
-      <svg class="lives" data-n="3" viewBox="0 0 25 6" aria-hidden="true"><use href="#h"/><use href="#h" x="9"/><use href="#h" x="18"/></svg>
+      <svg class="marks" data-n="3" viewBox="0 0 33 15.4" aria-hidden="true"><use href="#m"/><use href="#m" x="12"/><use href="#m" x="24"/></svg>
       <h3>Max</h3>
       <p class="price"><b>$100</b> a month</p>
       <p>For when Pro runs out by lunch.</p>
@@ -111,28 +99,30 @@
 <section id="try">
   <h2 class="say" aria-label="Say it badly">Say it <i>b</i><i>a</i><i>d</i><i>l</i><i>y</i></h2>
   <p class="sub">Typos, half a sentence, no please or thank you. Pick one, or type your own.</p>
-  <div class="asks">
-    <button type="button"><img src="art/letter.png" alt="" width="640" height="800"><b>landlord. rent late 3 days. polite not grovelly</b></button>
-    <button type="button"><img src="art/bread.png" alt="" width="640" height="800"><b>why does my bread go flat??</b></button>
-    <button type="button"><img src="art/sheet.png" alt="" width="640" height="800"><b>excel sum B but only if A says paid</b></button>
-    <button type="button"><img src="art/teeth.png" alt="" width="640" height="800"><b>is “per my last email” rude</b></button>
-  </div>
-  <div class="win">
-    <div class="win-top"><img src="icon.svg" alt="">Pulse AI
-      <svg viewBox="0 0 36 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 3.5h6M15.5.5h5v5h-5zM30 .5l5 5M35 .5l-5 5"/></svg>
+  <div class="talk">
+    <div class="asks">
+      <button type="button"><svg class="mark" viewBox="0 0 9 15.4" aria-hidden="true"><use href="#m"/></svg>landlord. rent late 3 days. polite not grovelly</button>
+      <button type="button"><svg class="mark" viewBox="0 0 9 15.4" aria-hidden="true"><use href="#m"/></svg>why does my bread go flat??</button>
+      <button type="button"><svg class="mark" viewBox="0 0 9 15.4" aria-hidden="true"><use href="#m"/></svg>excel sum B but only if A says paid</button>
+      <button type="button"><svg class="mark" viewBox="0 0 9 15.4" aria-hidden="true"><use href="#m"/></svg>is “per my last email” rude</button>
     </div>
-    <div class="log" role="log" tabindex="0" aria-label="Sample conversation">
-      <div class="you">landlord. rent late 3 days. polite not grovelly</div>
-      <div class="pulse"><img src="icon.svg" alt="Pulse"><div>
-        <p>Hi, just to let you know this month’s rent will be three days late. You’ll have the full amount by then.</p>
-        <p>Sorry for the wait, and thanks for bearing with me.</p>
-      </div></div>
+    <div class="win">
+      <div class="win-top"><img src="icon.svg" alt="">Pulse AI
+        <svg viewBox="0 0 36 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 3.5h6M15.5.5h5v5h-5zM30 .5l5 5M35 .5l-5 5"/></svg>
+      </div>
+      <div class="log" role="log" tabindex="0" aria-label="Sample conversation">
+        <div class="you">landlord. rent late 3 days. polite not grovelly</div>
+        <div class="pulse"><img src="icon.svg" alt="Pulse"><div>
+          <p>Hi, just to let you know this month’s rent will be three days late. You’ll have the full amount by then.</p>
+          <p>Sorry for the wait, and thanks for bearing with me.</p>
+        </div></div>
+      </div>
+      <form class="ask">
+        <label class="vh" for="msg">Message Pulse</label>
+        <input id="msg" autocomplete="off" maxlength="200" placeholder="Type your own">
+        <button aria-label="Send"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"/></svg></button>
+      </form>
     </div>
-    <form class="ask">
-      <label class="vh" for="msg">Message Pulse</label>
-      <input id="msg" autocomplete="off" maxlength="200" placeholder="Type your own">
-      <button aria-label="Send"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"/></svg></button>
-    </form>
   </div>
 </section>
 
@@ -152,7 +142,7 @@
     <p>The Windows app is still being built. When it’s ready, the download will be right here.</p>
     <p class="me"><a href="login.html">Log in or sign up</a></p>
   </div>
-  <canvas class="beat" aria-hidden="true"></canvas>
+  <a class="turn" href="login.html#new" aria-label="Your turn. Start free."><svg class="mark" viewBox="0 0 9 15.4" aria-hidden="true"><use href="#m"/></svg><span>your turn</span><i></i></a>
 </footer>
 
 </body>

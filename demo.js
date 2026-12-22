@@ -6,7 +6,7 @@ const replies = [
   [{ code: '=SUMIF(A:A,"paid",B:B)' }, 'Swap “paid” for any other word in column A and it still works. If Excel complains, use semicolons instead of commas.'],
   ['A little. People read it as “I already told you this.”', 'Try “Sending this again in case it got buried.” Same nudge, no sting.'],
 ];
-const shrug = ['I’m only the website, so I know four answers: the ones in the pictures.', 'The app will be able to help with that one.'];
+const shrug = ['I’m only the website, so I know four answers: the ones on the list.', 'The app will be able to help with that one.'];
 
 const log = document.querySelector('.log'), msg = document.querySelector('#msg'), notes = document.querySelectorAll('.asks button');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +53,7 @@ async function ask(text, reply, typed) {
 
 notes.forEach((note, i) => note.addEventListener('click', () => {
   document.querySelector('.win').scrollIntoView({ block: 'nearest' });
-  ask(note.querySelector('b').textContent, replies[i]);
+  ask(note.textContent, replies[i]);
 }));
 document.querySelector('.ask').addEventListener('submit', e => {
   e.preventDefault();

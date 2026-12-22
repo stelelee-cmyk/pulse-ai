@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>
   // login.html#new is the sign-up side. Set before the first paint, so "Start free" never flashes the other one.
   (onhashchange = () => document.documentElement.classList.toggle('new', location.hash === '#new'))();
 </script>
-<script src="room.js?v=2" defer></script>
+<script src="tile.js?v=3" defer></script>
 <script src="vendor/supabase-2.120.0.js" defer></script>
-<script src="auth.js?v=2" defer></script>
+<script src="auth.js?v=3" defer></script>
 </head>
 <body>
 
@@ -36,7 +36,10 @@
     <p class="login">New here? <a href="#new">Create an account</a></p>
     <p class="signup">Already have an account? <a href="#">Log in</a></p>
   </form>
-  <div class="room" data-slot="morning" aria-hidden="true"><canvas></canvas></div>
+  <div class="reach">
+    <div class="hands" aria-hidden="true"><img class="adam" src="art/adam.webp" alt="" width="844" height="318"><img class="tile" src="icon.svg" alt=""><img class="god" src="art/god.webp" alt="" width="784" height="356"></div>
+    <button type="button" class="pause" aria-pressed="false" aria-label="Pause the animation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/><path d="M4 2l8 5-8 5z"/></svg></button>
+  </div>
 </main>
 
 </body>
