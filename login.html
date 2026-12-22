@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Log in or sign up to Pulse AI</title>
-<meta name="description" content="Log in to Pulse AI or create a free account with a code sent to your email.">
+<meta name="description" content="Log in to Pulse AI or create a free account.">
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
+<script>
+  // login.html#new is the sign-up side. Set before the first paint, so "Start free" never flashes the other one.
+  (onhashchange = () => document.documentElement.classList.toggle('new', location.hash === '#new'))();
+</script>
 <script src="room.js" defer></script>
 <script src="vendor/supabase-2.120.0.js" defer></script>
 <script src="auth.js" defer></script>
@@ -21,23 +25,17 @@
 </header>
 
 <main class="door">
-  <div>
-    <form id="door">
-      <h1>Log in or sign up</h1>
-      <p>Type your email and we’ll send you a code. There’s no password to remember.</p>
-      <p class="note" hidden></p>
-      <label>Email <input name="email" type="email" autocomplete="email" required></label>
-      <button class="btn" disabled>Email me a code</button>
-    </form>
-    <form id="code" hidden>
-      <h1>Check your email</h1>
-      <p id="sent">We sent a code to <b class="to"></b>. It works for an hour.</p>
-      <label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]+" title="Only digits" maxlength="12" aria-describedby="sent" required></label>
-      <button class="btn">Log in</button>
-      <p class="again"><button type="button" class="link" id="resend">Send a new code</button> <button type="button" class="link" id="back">Use another email</button></p>
-    </form>
+  <form id="door">
+    <h1><span class="login">Log in</span><span class="signup">Create your account</span></h1>
+    <p class="note" hidden></p>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" minlength="8" required> <small class="signup">At least 8 characters.</small></label>
+    <label class="peek"><input type="checkbox" autocomplete="off"> Show password</label>
+    <button class="btn" disabled><span class="login">Log in</span><span class="signup">Create account</span></button>
     <p class="bad" role="alert"></p>
-  </div>
+    <p class="login">New here? <a href="#new">Create an account</a></p>
+    <p class="signup">Already have an account? <a href="#">Log in</a></p>
+  </form>
   <div class="room" data-slot="morning" aria-hidden="true"><canvas></canvas></div>
 </main>
 
